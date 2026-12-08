@@ -31,3 +31,34 @@ const myFunction = function(){
 }
 
 console.log(typeof myFunction);
+
+
+//*************** Memory ***************//
+
+// Stack (primitive) , Heap (Non-Primitive)
+
+let myYoutubename = "Atharv.com"
+
+let anothername = myYoutubename
+anothername = "SOC"
+
+console.log(myYoutubename);
+console.log(anothername);
+
+let userOne = {
+    email: "user@google.com",
+    upi: "demo@hdfc"
+}
+
+let userTwo = userOne
+
+userTwo.email = "user1@google.com"
+
+console.log(userOne.email);
+console.log(userTwo.email);
+
+
+
+// in stack when any functions runs through so its get a copy for refrences not the original file
+
+// in heap when we want refrence in heap so it can give us a original values as refrencess not an a copy like stack 
