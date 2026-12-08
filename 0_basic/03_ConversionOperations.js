@@ -22,7 +22,7 @@ console.log(booleanIsLoggedIn); // used for to convert it in boolean values
 // "" => false
 // "Atharv" => true
 
-let someNumber = 44
+let someNumber = 66
 
 let stringNumber = String(someNumber)
 console.log(stringNumber);
