@@ -1,5 +1,4 @@
 // primitive 
-
 // 7 types : Strings, Number, Boolean, Null , Undefined, Symbol, BigInt
 
 const score = 100
@@ -17,7 +16,6 @@ console.log(id === anotherId);
 const bigNumber = 7334342424242n
 
 //Reference (Non-Primitive) 
-
 // Array , Objects, functions
 
 const heros = ["Atharv" , "John" , "Wwick"]
@@ -32,9 +30,7 @@ const myFunction = function(){
 
 console.log(typeof myFunction);
 
-
 //*************** Memory ***************//
-
 // Stack (primitive) , Heap (Non-Primitive)
 
 let myYoutubename = "Atharv.com"
@@ -56,8 +52,6 @@ userTwo.email = "user1@google.com"
 
 console.log(userOne.email);
 console.log(userTwo.email);
-
-
 
 // in stack when any functions runs through so its get a copy for refrences not the original file
 
