@@ -53,3 +53,29 @@ console.log(Object.values(tinderUser)); // this prints all the values only
 console.log(Object.entries(tinderUser)); // this prints both values and data type in seprate way array
 
 console.log(tinderUser.hasOwnProperty('isLoggedIn')); // it checcks and tells that given value is available or not in true/false 
+
+
+const course = {
+    coursename: "Ethical Hacking",
+    price: "9999",
+    courseInstructor: "Atharv"
+}
+
+// course.courseInstructor
+
+const {courseInstructor: instructor} = course //object de-structuring 
+console.log(instructor);
+
+
+// JSON API format in Objects
+{
+    // name: "Atharv",
+    // coursename: "Ethical Hacking",
+    // price: "Free"
+}
+
+// [
+//     {},
+//     {},
+//     {}
+// ] //JSON format in Array
