@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai aur Javascript</h1>
+    <!-- IDs let JavaScript find these exact buttons later using document.querySelector('#start') -->
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+
+<!-- Always place <script> at the bottom of <body> so HTML elements load BEFORE JS tries to access them -->
+<script>
+    // 1. CALLBACK FUNCTION: A function stored in a variable so we can pass it into setInterval later.
+    // 'str' is a parameter that will receive whatever value we pass as the 3rd argument in setInterval.
+    const sayDate = function(str){
+        // Date.now() returns the current time in milliseconds (since Jan 1, 1970)
+        console.log(str, Date.now());
+    }
+
+    // 2. STARTING THE TIMER:
+    // Syntax: setInterval(functionReference, delayInMilliseconds, argumentForFunction)
+    // IMPORTANT: Pass 'sayDate' WITHOUT parentheses (). Writing sayDate() runs it immediately instead of every 1s.
+    // setInterval returns a unique ID number (stored in 'intervalId') so you can control/stop this specific timer later.
+    const intervalId = setInterval(sayDate, 1000, "hi")
+
+    // 3. STOPPING THE TIMER:
+    // clearInterval() needs the exact ID returned by setInterval() to know which timer to kill.
+    // GOTCHA IN THIS CODE: Because this line runs immediately after setInterval(), it cancels the timer
+    // in 0 milliseconds—before the first 1000ms (1 second) finishes. Nothing will ever log to the console!
+    clearInterval(intervalId)
+</script>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai aur code</h1>
+    <!-- We give this button an id="stop" so JavaScript can easily find and use it later -->
+    <button id="stop">Stop</button>
+</body>
+
+<!-- Tip: Put <script> at the bottom so the heading and button load on screen FIRST before JS looks for them -->
+<script>
+    // 1. EXTRA FUNCTION: This prints "Hitesh", but we never actually run or call it anywhere in this file.
+    const sayHitesh = function(){
+        console.log("Hitesh");
+    }
+
+    // 2. TASK TO RUN LATER: This function finds the <h1> heading and changes its text to "best JS series".
+    const changeText = function(){
+        document.querySelector('h1').innerHTML = "best JS series"
+    }
+
+    // 3. SET A 2-SECOND TIMER:
+    // setTimeout waits 2000 milliseconds (2 seconds) and then runs 'changeText' ONCE.
+    // RULE: Do NOT put brackets () after changeText here, or it will change the text right away instead of waiting!
+    // We save this timer's receipt/ID inside 'changeMe' so we can cancel it later if needed.
+    const changeMe = setTimeout(changeText, 2000)
+
+    // 4. CANCEL THE TIMER WHEN BUTTON IS CLICKED:
+    // Find the #stop button and wait for someone to click it.
+    document.querySelector('#stop').addEventListener('click', function(){
+        // Cancel the timer using the receipt/ID ('changeMe') we saved earlier.
+        // NOTE: You must click 'Stop' BEFORE 2 seconds pass, otherwise the text will already be changed!
+        clearTimeout(changeMe)
+        console.log("STOPPED")
+    })
+</script>
+</html>
