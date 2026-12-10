@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Four DOM projects · Video 35</title><style>
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:#f3f4ed;color:#172e2d;font:16px/1.55 'Segoe UI',Arial,sans-serif}
+main{max-width:940px;margin:0 auto;padding:24px 14px 65px}header,article{border:1px solid #cdd7cd;border-radius:14px;margin:0 0 18px;background:white;padding:clamp(20px,4vw,36px)}
+header{background:#143f38;color:#fff}h1{font-size:clamp(34px,6vw,50px);line-height:1.05;letter-spacing:-.045em;margin:0 0 10px}
+h2{font-size:26px;line-height:1.15;margin:0 0 8px;letter-spacing:-.025em}h3{font-size:17px;margin:18px 0 5px}
+p{margin:7px 0 12px}a,summary{color:#155e50}header a{color:#def5a3}nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.meta{font-size:13px;color:#3d645a;margin:0 0 8px}.question{font-size:18px;font-weight:600}li{padding:2px 0}
+textarea,pre,code{font:14px/1.55 Consolas,monospace}textarea{width:100%;height:200px;border-radius:8px;border:1px solid #8fa39b;background:#fbfcfb;padding:12px;resize:vertical}
+pre{padding:14px;border-radius:7px;background:#ecf3ef;overflow:auto}button{background:#195b4c;color:white;padding:9px 15px;border:0;border-radius:6px;font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer}
+iframe{width:100%;height:350px;border:1px solid #bdcfc6;border-radius:9px;margin-top:10px;background:#f1f4ee}
+article:last-of-type iframe{height:490px}details{padding:10px 0;border-top:1px solid #dce4dc}summary{font-weight:650;cursor:pointer}
+details p{margin-left:4px}.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.tools small{color:#476158}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ba751c;outline-offset:2px}
+</style></head><body><main><header><p>Chai aur JavaScript · Video 35</p><h1>Four DOM projects</h1><p>Read a question, edit its JavaScript and select <b>Run my code</b>. Open the worked solution when you want to compare. Edits in this page last until you reload.</p><nav aria-label="Exercise index"><a href="#q1">1. Colour switcher</a><a href="#q2">2. BMI calculator</a><a href="#q3">3. Digital clock</a><a href="#q4">4. Guess the number</a></nav></header><article id="q1"><p class="meta">Question 1 · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EGqHVjU-fas&amp;t=586s">In the video at 9:46</a></p><h2>Colour switcher</h2><p class="question">Can you make the entire page change colour when someone clicks a swatch?</p><ul><li>Show four buttons: grey, white, blue and yellow.</li><li>Make each click set the page background to the selected colour. The next click should replace it.</li></ul><details><summary>Show hints</summary><ul><li>The four button IDs are CSS colour names. Select them together with .swatch.</li><li>Give each button a click listener. Read its ID and change document.body.style.backgroundColor.</li></ul></details><details><summary>See the HTML you are working with</summary><pre><code>&lt;h1&gt;Colour switcher&lt;/h1&gt;&lt;p&gt;Choose a colour for the page.&lt;/p&gt;
+&lt;div class=&quot;palette&quot; aria-label=&quot;Background colours&quot;&gt;
+  &lt;button class=&quot;swatch&quot; id=&quot;grey&quot;&gt;Grey&lt;/button&gt;
+  &lt;button class=&quot;swatch&quot; id=&quot;white&quot;&gt;White&lt;/button&gt;
+  &lt;button class=&quot;swatch&quot; id=&quot;blue&quot;&gt;Blue&lt;/button&gt;
+  &lt;button class=&quot;swatch&quot; id=&quot;yellow&quot;&gt;Yellow&lt;/button&gt;
+&lt;/div&gt;&lt;p id=&quot;selection&quot; role=&quot;status&quot;&gt;No colour selected.&lt;/p&gt;</code></pre></details><h3><label for="edit1">Your JavaScript</label></h3><textarea spellcheck="false" id="edit1">const swatches = document.querySelectorAll(&quot;.swatch&quot;);
+const selection = document.querySelector(&quot;#selection&quot;);
+
+// 1. Visit each button using forEach.
+// 2. Listen for a click on that button.
+// 3. Set the page background using the button&#x27;s id.
+// 4. Show the selected colour in the status paragraph.</textarea><div class="tools"><button type="button" data-run="mine">Run my code</button><small>Each run starts a fresh preview.</small></div><iframe sandbox="allow-scripts allow-forms" title="Colour switcher preview"></iframe><p><b>Check your work.</b> Click Blue, then Yellow. The background should turn blue, then yellow, without reloading.</p><details><summary>Worked solution and explanation</summary><ul><li>querySelectorAll collects the four swatches. forEach visits them one at a time.</li><li>Each click handler reads its button’s ID and assigns that colour to the page. The text confirms the selection.</li></ul><pre><code>const swatches = document.querySelectorAll(&quot;.swatch&quot;);
+const selection = document.querySelector(&quot;#selection&quot;);
+
+swatches.forEach(function (button) {
+  button.addEventListener(&quot;click&quot;, function () {
+    document.body.style.backgroundColor = button.id;
+    selection.textContent = &quot;Selected colour: &quot; + button.textContent;
+  });
+});</code></pre><button type="button" data-run="answer">Run the solution</button></details></article><article id="q2"><p class="meta">Question 2 · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EGqHVjU-fas&amp;t=1500s">In the video at 25:00</a></p><h2>BMI calculator</h2><p class="question">Can you calculate BMI from a height in centimetres and a weight in kilograms?</p><ul><li>Read height and weight when the form is submitted.</li><li>Reject blank, zero and negative values. Accept decimal measurements.</li><li>Convert centimetres to metres and show the result to two decimal places without reloading.</li></ul><details><summary>Show hints</summary><ul><li>An input’s value is text. Use Number() on each input value inside the submit handler.</li><li>BMI = kilograms / (metres × metres). Call toFixed(2) on the final result.</li></ul></details><details><summary>See the HTML you are working with</summary><pre><code>&lt;h1&gt;BMI calculator&lt;/h1&gt;
+&lt;form id=&quot;bmi-form&quot; novalidate&gt;
+  &lt;label for=&quot;height&quot;&gt;Height (cm)&lt;/label&gt;
+  &lt;input id=&quot;height&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot;&gt;
+  &lt;label for=&quot;weight&quot;&gt;Weight (kg)&lt;/label&gt;
+  &lt;input id=&quot;weight&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot;&gt;
+  &lt;button&gt;Calculate BMI&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;Enter both measurements.&lt;/p&gt;</code></pre></details><h3><label for="edit2">Your JavaScript</label></h3><textarea spellcheck="false" id="edit2">const form = document.querySelector(&quot;#bmi-form&quot;);
+const result = document.querySelector(&quot;#result&quot;);
+
+form.addEventListener(&quot;submit&quot;, function (event) {
+  event.preventDefault();
+  // 1. Read #height and #weight here and convert them to numbers.
+  // 2. Reject invalid values before dividing.
+  // 3. Convert centimetres to metres and calculate BMI.
+  // 4. Display the result with two decimal places.
+});</textarea><div class="tools"><button type="button" data-run="mine">Run my code</button><small>Each run starts a fresh preview.</small></div><iframe sandbox="allow-scripts allow-forms" title="BMI calculator preview"></iframe><p><b>Check your work.</b> Enter 180 cm and 72 kg. The screen should show 22.22. Change height to 0 and check that a validation message replaces the old answer.</p><details><summary>Worked solution and explanation</summary><ul><li>preventDefault keeps the page in place. Reading inside the handler picks up the latest values.</li><li>Convert and validate both measurements before division. Divide height by 100 to get metres, square it, and use the result to calculate BMI.</li></ul><pre><code>const form = document.querySelector(&quot;#bmi-form&quot;);
+const result = document.querySelector(&quot;#result&quot;);
+
+form.addEventListener(&quot;submit&quot;, function (event) {
+  event.preventDefault();
+  const height = Number(document.querySelector(&quot;#height&quot;).value);
+  const weight = Number(document.querySelector(&quot;#weight&quot;).value);
+
+  if (!Number.isFinite(height) || height &lt;= 0) {
+    result.textContent = &quot;Enter a height greater than zero.&quot;;
+    return;
+  }
+  if (!Number.isFinite(weight) || weight &lt;= 0) {
+    result.textContent = &quot;Enter a weight greater than zero.&quot;;
+    return;
+  }
+
+  const metres = height / 100;
+  const bmi = weight / (metres * metres);
+  result.textContent = &quot;BMI: &quot; + bmi.toFixed(2);
+});</code></pre><button type="button" data-run="answer">Run the solution</button></details></article><article id="q3"><p class="meta">Question 3 · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EGqHVjU-fas&amp;t=2566s">In the video at 42:46</a></p><h2>Digital clock</h2><p class="question">Can you display the local time and keep the seconds ticking without refreshing the page?</p><ul><li>Show the device’s local time as soon as the page opens.</li><li>Update the displayed time once per second.</li></ul><details><summary>Show hints</summary><ul><li>Create a new Date inside the update function so it reads a fresh time each time.</li><li>Call the function once yourself, then pass the function to setInterval with a 1000 ms delay.</li></ul></details><details><summary>See the HTML you are working with</summary><pre><code>&lt;h1&gt;Digital clock&lt;/h1&gt;&lt;p&gt;Your local time&lt;/p&gt;&lt;div id=&quot;clock&quot; aria-label=&quot;Local time&quot;&gt;--:--:--&lt;/div&gt;</code></pre></details><h3><label for="edit3">Your JavaScript</label></h3><textarea spellcheck="false" id="edit3">const clock = document.querySelector(&quot;#clock&quot;);
+
+function showTime() {
+  // 1. Create a new Date.
+  // 2. Display the local time in clock.textContent.
+}
+
+// 3. Show the time immediately.
+// 4. Call showTime every 1000 milliseconds.</textarea><div class="tools"><button type="button" data-run="mine">Run my code</button><small>Each run starts a fresh preview.</small></div><iframe sandbox="allow-scripts allow-forms" title="Digital clock preview"></iframe><p><b>Check your work.</b> Compare the seconds with your device clock. They should advance and roll over to the next minute without a reload.</p><details><summary>Worked solution and explanation</summary><ul><li>showTime creates a fresh Date and writes its local time into #clock.</li><li>The first call fills the display immediately. The interval calls the same function again roughly once per second.</li></ul><pre><code>const clock = document.querySelector(&quot;#clock&quot;);
+
+function showTime() {
+  const now = new Date();
+  clock.textContent = now.toLocaleTimeString();
+}
+
+showTime();
+setInterval(showTime, 1000);</code></pre><button type="button" data-run="answer">Run the solution</button></details></article><article id="q4"><p class="meta">Question 4 · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=EGqHVjU-fas&amp;t=3016s">In the video at 50:16</a></p><h2>Guess the number</h2><p class="question">Can you build a game where a player gets ten chances to guess one hidden number?</p><ul><li>Choose one whole number from 1 to 100 at the start of each round.</li><li>Validate input, show previous guesses and remaining attempts, and give higher/lower hints.</li><li>End on a correct guess or the tenth valid attempt, reveal the answer and offer a new game.</li></ul><details><summary>Show hints</summary><ul><li>Start with secret = 42 while testing. Keep the secret and guesses array outside the submit handler.</li><li>Record a valid guess, then check for a win before checking the ten-guess limit.</li></ul></details><details><summary>See the HTML you are working with</summary><pre><code>&lt;header&gt;&lt;h1&gt;Guess the number&lt;span&gt;.&lt;/span&gt;&lt;/h1&gt;
+      &lt;p&gt;Find the hidden whole number from &lt;strong&gt;1 to 100&lt;/strong&gt;. You have 10 guesses.&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;section aria-label=&quot;Play a round&quot;&gt;
+      &lt;div class=&quot;count&quot;&gt;&lt;span&gt;Guesses left&lt;/span&gt;&lt;strong id=&quot;remaining&quot;&gt;10&lt;/strong&gt;&lt;/div&gt;
+      &lt;form id=&quot;guess-form&quot; novalidate&gt;
+        &lt;label for=&quot;guess&quot;&gt;Your guess&lt;/label&gt;
+        &lt;div class=&quot;entry&quot;&gt;
+          &lt;input id=&quot;guess&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; aria-describedby=&quot;feedback&quot;&gt;
+          &lt;button id=&quot;submit-guess&quot; type=&quot;submit&quot;&gt;Check guess&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/form&gt;
+      &lt;p id=&quot;feedback&quot; role=&quot;status&quot;&gt;Enter your first guess.&lt;/p&gt;
+      &lt;h2&gt;Previous guesses&lt;/h2&gt;
+      &lt;p id=&quot;history&quot;&gt;None yet&lt;/p&gt;
+      &lt;button type=&quot;button&quot; id=&quot;restart&quot; hidden&gt;Play again&lt;/button&gt;
+    &lt;/section&gt;</code></pre></details><h3><label for="edit4">Your JavaScript</label></h3><textarea spellcheck="false" id="edit4">// Build the guessing game one step at a time.
+// Complete one step, save, refresh the browser, and test before continuing.
+
+const maxGuesses = 10;
+const guesses = [];
+// STEP 1: Create a variable named secret. Start with 42 while testing.
+// Later, replace 42 with a function that returns a random integer from 1 to 100.
+
+const form = document.querySelector(&quot;#guess-form&quot;);
+const input = document.querySelector(&quot;#guess&quot;);
+const feedback = document.querySelector(&quot;#feedback&quot;);
+// STEP 2: Select #remaining, #history, #submit-guess and #restart as well.
+
+function checkGuess(event) {
+  event.preventDefault(); // Submitting the form should keep the current round.
+  // STEP 3: Read input.value, trim it and convert it using Number().
+  // Reject a blank, fraction, or number outside 1 to 100 before counting a turn.
+  // STEP 4: Push the valid guess into guesses. Update the history and remaining count.
+  // STEP 5: Check for a win first, then for 10 guesses used.
+  // Otherwise show &quot;Too low&quot; or &quot;Too high&quot;. Clear the input ready for the next guess.
+  feedback.textContent = &quot;Your form works. Now add the guess checks in script.js.&quot;;
+}
+
+form.addEventListener(&quot;submit&quot;, checkGuess);
+// STEP 6: When the round ends, disable the input and show Play again.
+// On its click, choose a new secret, clear the history and reset the controls.</textarea><div class="tools"><button type="button" data-run="mine">Run my code</button><small>Each run starts a fresh preview.</small></div><iframe sandbox="allow-scripts allow-forms" title="Guess the number preview"></iframe><p><b>Check your work.</b> With the secret fixed at 42, try 20, 70 and 42. Expect “Too low”, “Too high” and a win. Verify that an empty input costs no turn, a correct tenth guess wins, and Play again resets the history.</p><details><summary>Worked solution and explanation</summary><ul><li>Choose one secret per round. Keep valid guesses in an array so its length is the attempt count.</li><li>Read and validate on submit. Only a valid guess updates the history and remaining counter.</li><li>Check for a win first, then a loss, then give a hint. On restart, choose a new secret and reset the controls.</li></ul><pre><code>// One round keeps one secret and a history of valid guesses.
+const maxGuesses = 10;
+let secret = pickNumber();
+const guesses = [];
+
+const form = document.querySelector(&quot;#guess-form&quot;);
+const input = document.querySelector(&quot;#guess&quot;);
+const remaining = document.querySelector(&quot;#remaining&quot;);
+const historyText = document.querySelector(&quot;#history&quot;);
+const feedback = document.querySelector(&quot;#feedback&quot;);
+const submitButton = document.querySelector(&quot;#submit-guess&quot;);
+const restartButton = document.querySelector(&quot;#restart&quot;);
+
+function pickNumber() {
+  return Math.floor(Math.random() * 100) + 1;
+}
+
+function showProgress() {
+  remaining.textContent = maxGuesses - guesses.length;
+  historyText.textContent = guesses.length ? guesses.join(&quot;, &quot;) : &quot;None yet&quot;;
+}
+
+function finishRound(message) {
+  feedback.textContent = message;
+  input.disabled = true;
+  submitButton.disabled = true;
+  restartButton.hidden = false;
+  restartButton.focus();
+}
+
+function checkGuess(event) {
+  event.preventDefault(); // Keep the browser on the current round.
+  if (input.disabled) return;
+
+  const raw = input.value.trim();
+  const guess = Number(raw);
+  if (raw === &quot;&quot; || !Number.isInteger(guess) || guess &lt; 1 || guess &gt; 100) {
+    feedback.textContent = &quot;Enter a whole number from 1 to 100. You still have the same number of guesses.&quot;;
+    input.focus();
+    return;
+  }
+
+  guesses.push(guess);
+  showProgress();
+  input.value = &quot;&quot;;
+
+  // Test for a win first: the last allowed guess can still be correct.
+  if (guess === secret) {
+    finishRound(&quot;Correct! The number was &quot; + secret + &quot;. You found it in &quot; + guesses.length + (guesses.length === 1 ? &quot; guess.&quot; : &quot; guesses.&quot;));
+  } else if (guesses.length === maxGuesses) {
+    finishRound(&quot;Out of guesses. The hidden number was &quot; + secret + &quot;.&quot;);
+  } else {
+    feedback.textContent = guess &lt; secret ? &quot;Too low. Try a higher number.&quot; : &quot;Too high. Try a lower number.&quot;;
+    input.focus();
+  }
+}
+
+function startRound() {
+  secret = pickNumber();
+  guesses.length = 0;
+  showProgress();
+  feedback.textContent = &quot;Enter your first guess.&quot;;
+  input.value = &quot;&quot;;
+  input.disabled = false;
+  submitButton.disabled = false;
+  restartButton.hidden = true;
+  input.focus();
+}
+
+form.addEventListener(&quot;submit&quot;, checkGuess);
+restartButton.addEventListener(&quot;click&quot;, startRound);</code></pre><button type="button" data-run="answer">Run the solution</button></details></article><p>Practice implementations follow the four exercises in the Hindi class. Video links jump to relevant moments identified from automatic captions. <a href="https://github.com/hiteshchoudhary/js-hindi-youtube/blob/main/07_projects/projectsset1.md">Instructor’s complete source</a> · <a href="https://stackblitz.com/edit/dom-project-chaiaurcode?file=index.html">Original project workspace</a></p></main><script id="data" type="application/json">[{"body": "\u003ch1>Colour switcher\u003c/h1>\u003cp>Choose a colour for the page.\u003c/p>\n\u003cdiv class=\"palette\" aria-label=\"Background colours\">\n  \u003cbutton class=\"swatch\" id=\"grey\">Grey\u003c/button>\n  \u003cbutton class=\"swatch\" id=\"white\">White\u003c/button>\n  \u003cbutton class=\"swatch\" id=\"blue\">Blue\u003c/button>\n  \u003cbutton class=\"swatch\" id=\"yellow\">Yellow\u003c/button>\n\u003c/div>\u003cp id=\"selection\" role=\"status\">No colour selected.\u003c/p>\n", "solution": "const swatches = document.querySelectorAll(\".swatch\");\nconst selection = document.querySelector(\"#selection\");\n\nswatches.forEach(function (button) {\n  button.addEventListener(\"click\", function () {\n    document.body.style.backgroundColor = button.id;\n    selection.textContent = \"Selected colour: \" + button.textContent;\n  });\n});\n"}, {"body": "\u003ch1>BMI calculator\u003c/h1>\n\u003cform id=\"bmi-form\" novalidate>\n  \u003clabel for=\"height\">Height (cm)\u003c/label>\n  \u003cinput id=\"height\" type=\"number\" step=\"any\" inputmode=\"decimal\">\n  \u003clabel for=\"weight\">Weight (kg)\u003c/label>\n  \u003cinput id=\"weight\" type=\"number\" step=\"any\" inputmode=\"decimal\">\n  \u003cbutton>Calculate BMI\u003c/button>\n\u003c/form>\n\u003cp id=\"result\" role=\"status\">Enter both measurements.\u003c/p>\n", "solution": "const form = document.querySelector(\"#bmi-form\");\nconst result = document.querySelector(\"#result\");\n\nform.addEventListener(\"submit\", function (event) {\n  event.preventDefault();\n  const height = Number(document.querySelector(\"#height\").value);\n  const weight = Number(document.querySelector(\"#weight\").value);\n\n  if (!Number.isFinite(height) || height \u003c= 0) {\n    result.textContent = \"Enter a height greater than zero.\";\n    return;\n  }\n  if (!Number.isFinite(weight) || weight \u003c= 0) {\n    result.textContent = \"Enter a weight greater than zero.\";\n    return;\n  }\n\n  const metres = height / 100;\n  const bmi = weight / (metres * metres);\n  result.textContent = \"BMI: \" + bmi.toFixed(2);\n});\n"}, {"body": "\u003ch1>Digital clock\u003c/h1>\u003cp>Your local time\u003c/p>\u003cdiv id=\"clock\" aria-label=\"Local time\">--:--:--\u003c/div>\n", "solution": "const clock = document.querySelector(\"#clock\");\n\nfunction showTime() {\n  const now = new Date();\n  clock.textContent = now.toLocaleTimeString();\n}\n\nshowTime();\nsetInterval(showTime, 1000);\n"}, {"body": "\n    \u003cheader>\u003ch1>Guess the number\u003cspan>.\u003c/span>\u003c/h1>\n      \u003cp>Find the hidden whole number from \u003cstrong>1 to 100\u003c/strong>. You have 10 guesses.\u003c/p>\n    \u003c/header>\n    \u003csection aria-label=\"Play a round\">\n      \u003cdiv class=\"count\">\u003cspan>Guesses left\u003c/span>\u003cstrong id=\"remaining\">10\u003c/strong>\u003c/div>\n      \u003cform id=\"guess-form\" novalidate>\n        \u003clabel for=\"guess\">Your guess\u003c/label>\n        \u003cdiv class=\"entry\">\n          \u003cinput id=\"guess\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" aria-describedby=\"feedback\">\n          \u003cbutton id=\"submit-guess\" type=\"submit\">Check guess\u003c/button>\n        \u003c/div>\n      \u003c/form>\n      \u003cp id=\"feedback\" role=\"status\">Enter your first guess.\u003c/p>\n      \u003ch2>Previous guesses\u003c/h2>\n      \u003cp id=\"history\">None yet\u003c/p>\n      \u003cbutton type=\"button\" id=\"restart\" hidden>Play again\u003c/button>\n    \u003c/section>\n  ", "solution": "// One round keeps one secret and a history of valid guesses.\nconst maxGuesses = 10;\nlet secret = pickNumber();\nconst guesses = [];\n\nconst form = document.querySelector(\"#guess-form\");\nconst input = document.querySelector(\"#guess\");\nconst remaining = document.querySelector(\"#remaining\");\nconst historyText = document.querySelector(\"#history\");\nconst feedback = document.querySelector(\"#feedback\");\nconst submitButton = document.querySelector(\"#submit-guess\");\nconst restartButton = document.querySelector(\"#restart\");\n\nfunction pickNumber() {\n  return Math.floor(Math.random() * 100) + 1;\n}\n\nfunction showProgress() {\n  remaining.textContent = maxGuesses - guesses.length;\n  historyText.textContent = guesses.length ? guesses.join(\", \") : \"None yet\";\n}\n\nfunction finishRound(message) {\n  feedback.textContent = message;\n  input.disabled = true;\n  submitButton.disabled = true;\n  restartButton.hidden = false;\n  restartButton.focus();\n}\n\nfunction checkGuess(event) {\n  event.preventDefault(); // Keep the browser on the current round.\n  if (input.disabled) return;\n\n  const raw = input.value.trim();\n  const guess = Number(raw);\n  if (raw === \"\" || !Number.isInteger(guess) || guess \u003c 1 || guess > 100) {\n    feedback.textContent = \"Enter a whole number from 1 to 100. You still have the same number of guesses.\";\n    input.focus();\n    return;\n  }\n\n  guesses.push(guess);\n  showProgress();\n  input.value = \"\";\n\n  // Test for a win first: the last allowed guess can still be correct.\n  if (guess === secret) {\n    finishRound(\"Correct! The number was \" + secret + \". You found it in \" + guesses.length + (guesses.length === 1 ? \" guess.\" : \" guesses.\"));\n  } else if (guesses.length === maxGuesses) {\n    finishRound(\"Out of guesses. The hidden number was \" + secret + \".\");\n  } else {\n    feedback.textContent = guess \u003c secret ? \"Too low. Try a higher number.\" : \"Too high. Try a lower number.\";\n    input.focus();\n  }\n}\n\nfunction startRound() {\n  secret = pickNumber();\n  guesses.length = 0;\n  showProgress();\n  feedback.textContent = \"Enter your first guess.\";\n  input.value = \"\";\n  input.disabled = false;\n  submitButton.disabled = false;\n  restartButton.hidden = true;\n  input.focus();\n}\n\nform.addEventListener(\"submit\", checkGuess);\nrestartButton.addEventListener(\"click\", startRound);\n\n"}]</script><script>const theme="\n*{box-sizing:border-box}body{margin:0;padding:18px;background:#eef3ed;color:#182e2d;font:16px/1.45 'Segoe UI',Arial,sans-serif}\nmain{max-width:560px;margin:0 auto;background:white;padding:20px 24px;border:1px solid #c9d8d2;border-radius:12px}\nh1{font-size:25px;letter-spacing:-.035em;margin:0 0 8px}h2{font-size:16px}\np{margin:8px 0 14px}button{color:white;background:#205c50;border:1px solid #205c50;padding:9px 14px;border-radius:6px;font:600 15px 'Segoe UI',Arial,sans-serif;cursor:pointer}\nlabel{display:block;font-weight:600;margin:9px 0 3px}input{max-width:100%;width:13em;padding:8px;border:1px solid #849c94;border-radius:6px;font:inherit}\nform>button{display:block;margin-top:12px}.palette{display:flex;gap:8px;flex-wrap:wrap}\n.swatch{border:1px solid #535b59}.swatch#grey{background:grey;color:white}.swatch#white{background:white;color:black}.swatch#blue{background:blue;color:white}.swatch#yellow{background:yellow;color:black}\n#clock{font:700 clamp(24px,8vw,42px) Consolas,monospace;color:#13594b;padding:10px 0}\n.count{display:flex;gap:12px}.count strong{color:#13594b}.entry{display:flex;gap:8px;flex-wrap:wrap}\nbutton:focus-visible, input:focus-visible{outline:3px solid #a45d00;outline-offset:2px}button:disabled{opacity:.55}\n";
+const samples = JSON.parse(document.querySelector("#data").textContent);
+const sections = document.querySelectorAll("article");
+function preview(section, sample, source) {
+  const safe = JSON.stringify(source).replace(/</g, String.fromCharCode(92)+"u003c");
+  const runner = '<script>window.addEventListener("error",e=>{const p=document.createElement("p");p.setAttribute("role","alert");p.textContent="JavaScript error: "+e.message;document.body.prepend(p)});const js=document.createElement("script");js.textContent='+safe+';document.body.append(js);<\/script>';
+  section.querySelector("iframe").srcdoc = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+theme+'</style><main>'+sample.body+'</main>'+runner;
+}
+sections.forEach((section,i)=>{
+  const editor = section.querySelector("textarea");
+  const sample = samples[i];
+  section.querySelector('[data-run="mine"]').addEventListener("click",()=>preview(section,sample,editor.value));
+  section.querySelector('[data-run="answer"]').addEventListener("click",()=>{
+    preview(section,sample,sample.solution);
+    section.querySelector("iframe").scrollIntoView({block:"center"});
+  });
+  preview(section,sample,editor.value);
+});
+</script></body></html>

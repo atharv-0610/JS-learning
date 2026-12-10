@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guess the number</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head><body><main>
+    <header><h1>Guess the number<span>.</span></h1>
+      <p>Find the hidden whole number from <strong>1 to 100</strong>. You have 10 guesses.</p>
+    </header>
+    <section aria-label="Play a round">
+      <div class="count"><span>Guesses left</span><strong id="remaining">10</strong></div>
+      <form id="guess-form" novalidate>
+        <label for="guess">Your guess</label>
+        <div class="entry">
+          <input id="guess" type="text" inputmode="numeric" autocomplete="off" aria-describedby="feedback">
+          <button id="submit-guess" type="submit">Check guess</button>
+        </div>
+      </form>
+      <p id="feedback" role="status">Enter your first guess.</p>
+      <h2>Previous guesses</h2>
+      <p id="history">None yet</p>
+      <button type="button" id="restart" hidden>Play again</button>
+    </section>
+  </main></body></html>
