@@ -10,17 +10,25 @@
     
 </body>
 <script>
+    // Creates a brand-new <div> box in memory (it is NOT visible on the page yet!)
     const div = document.createElement('div')
     console.log(div);
+
+    // Gives the box a class, a random ID number between 1 and 11, and a hover tooltip title
     div.className = "main"
     div.id = Math.round(Math.random() * 10 + 1)
     div.setAttribute("title", "generated title")
+
+    // Adds green background color and inner spacing to the box
     div.style.backgroundColor = "green"
     div.style.padding = "12px"
+
+    // Creates the text "Chai aur code" and puts it inside our new green box
     // div.innerText = "Chai aur code"
     const addText = document.createTextNode("Chai aur code")
     div.appendChild(addText)
 
+    // FINALLY attaches the finished box onto the actual webpage so you can see it on screen
     document.body.appendChild(div)
 </script>
 </html>

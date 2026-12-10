@@ -12,6 +12,8 @@
     </ul>
 </body>
 <script>
+    // 1. ADDING ITEMS (Basic way):
+    // Creates a new list item, puts text inside using innerHTML, and adds it to the bottom of the list
     function addLanguage(langName){
         const li = document.createElement('li');
         li.innerHTML = `${langName}`
@@ -20,6 +22,8 @@
     addLanguage("python")
     addLanguage("typescript")
 
+    // 2. ADDING ITEMS (Faster/Better way for big lists):
+    // Instead of innerHTML (which forces the browser to re-read the whole list), createTextNode attaches text directly
     function addOptiLanguage(langName){
         const li = document.createElement('li');
         li.appendChild(document.createTextNode(langName))
@@ -27,7 +31,8 @@
     }
     addOptiLanguage('golang')
 
-    //Edit
+    // 3. EDITING AN ITEM (Replacing the whole element):
+    // Finds the 2nd item in the list ("python"), builds a brand-new <li> with "Mojo", and swaps them
     const secondLang = document.querySelector("li:nth-child(2)")
     console.log(secondLang);
     //secondLang.innerHTML = "Mojo"
@@ -35,14 +40,14 @@
     newli.textContent = "Mojo"
     secondLang.replaceWith(newli)
 
-    //edit
+    // 4. EDITING AN ITEM (Using outerHTML):
+    // Finds the 1st item ("Javascript") and overwrites the entire HTML tag itself with "TypeScript"
     const firstLang = document.querySelector("li:first-child")
     firstLang.outerHTML = '<li>TypeScript</li>'
 
-    //remove
+    // 5. DELETING AN ITEM:
+    // Finds the very last item in the list ("golang") and deletes it from the page
     const lastLang = document.querySelector('li:last-child')
     lastLang.remove()
-
-
 </script>
 </html>
