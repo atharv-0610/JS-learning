@@ -35,6 +35,7 @@ function User(username, loginCount, isLoggedIn){
 }
 
 // 3. CREATING INSTANCES WITH 'new':
+//  CONSTRUCTOR function calls beccuse of 'new'
 // 'new' creates a brand-new, separate copy so userOne and userTwo don't overwrite each other!
 // (Without 'new', userTwo would accidentally overwrite userOne's data.)
 const userOne = new User("hitesh", 12, true)
