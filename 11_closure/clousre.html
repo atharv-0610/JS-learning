@@ -1,0 +1,91 @@
+<!-- 
+WHAT IS A CLOSURE? (In Simple Words)
+A closure happens when an inner function remembers and keeps access to variables from its outer parent function—even after the outer function has already finished running.
+Think of it like a child leaving home with a backpack packed by its parent: even when the parent is gone, the child still carries those items inside its backpack.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closure aur chai</title>
+</head>
+<body style="background-color: #313131;">
+    <button id="orange">Orange</button>
+    <button id="green">Green</button>
+</body>
+
+<script>
+    // --- PART 1: LEXICAL SCOPING (Inner functions can look outward, NOT inward or sideways) ---
+
+    // function init() {
+    //     let name = "Mozilla"; 
+    //     function displayName() {
+    //         console.log(name); // Works! Inner function can read 'name' from its outer parent
+    //     }
+    //     displayName();
+    // }
+    // init();
+
+    // function outer(){
+    //     let username = "hitesh"
+    //     console.log("OUTER", secret); // ERROR! Parent cannot peek inside child's private variables
+    //     function inner(){
+    //         let secret = "my123"
+    //         console.log("inner", username); // Works! Child can read parent's 'username'
+    //     }
+    //     function innerTwo(){
+    //         console.log("innerTwo", username); // Works!
+    //         console.log(secret); // ERROR! Siblings cannot share variables with each other
+    //     }
+    //     inner()
+    //     innerTwo()
+    // }
+    // outer()
+    // console.log("TOO OUTER", username); // ERROR! Outside code cannot read inside outer()
+
+    // --- PART 2: CLOSURE IN ACTION (Returning a function with its "memory backpack") ---
+
+    // function makeFunc() {
+    //     const name = "Mozilla";
+    //     function displayName() {
+    //         console.log(name);
+    //     }
+    //     // Returns the WHOLE function + its outer 'name' variable bundled together (that bundle = Closure!)
+    //     return displayName;
+    // }
+
+    // const myFunc = makeFunc(); // makeFunc() finishes here, yet myFunc STILL remembers 'name = "Mozilla"'!
+    // myFunc(); // Prints "Mozilla"
+
+</script>
+<script>
+    // --- PART 3: REAL-WORLD USE CASE (Why Closures are actually useful) ---
+
+    // Without closure, you have to copy-paste separate click functions for every single color:
+    // document.getElementById("orange").onclick = function(){
+    //     document.body.style.backgroundColor = `orange`
+    // }
+    // document.getElementById("green").onclick = function(){
+    //     document.body.style.backgroundColor = `green`
+    // }
+
+    // WITH CLOSURE: One reusable helper function handles ANY color!
+    function clickHandler(color){
+        // If we changed the background directly here, it would run immediately before any click!
+        // document.body.style.backgroundColor = `${color}`
+
+        // Instead, we return a function that waits for the click AND remembers 'color' in its closure backpack
+        return function(){
+            document.body.style.backgroundColor = `${color}`
+        }
+    }
+
+    // clickHandler("orange") runs right now and hands back a ready-to-click function that remembers "orange"
+    document.getElementById('orange').onclick = clickHandler("orange")
+    // clickHandler("green") runs right now and hands back a separate function that remembers "green"
+    document.getElementById('green').onclick = clickHandler("green")
+
+</script>
+</html>
