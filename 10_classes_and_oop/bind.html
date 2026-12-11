@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React</title>
+</head>
+<body>
+    <button>Button Clicked</button>
+</body>
+<script>
+    class React {
+        constructor(){
+            this.library = "React"
+            this.server = "https://localhost:300"
+
+            //requirement
+            // Finds the button on the screen and waits for a click.
+            // WHY .bind(this) IS CRITICAL HERE:
+            // Normally, inside a button click, 'this' switches to the <button> element itself—so 'this.server' would be undefined!
+            // .bind(this) permanently glues the React class object to handleClick so 'this.server' still works when clicked.
+            document
+                .querySelector('button')
+                .addEventListener('click', this.handleClick.bind(this))
+
+        }
+        handleClick(){
+            console.log("button clicked");
+            // Because of .bind(this) above, 'this' still points to the React app and prints "https://localhost:300"
+            console.log(this.server);
+        }
+    }
+
+    // Starts the app by running the constructor above (which sets up the server link and attaches the button click listener)
+    const app = new React()
+</script>
+</html>
